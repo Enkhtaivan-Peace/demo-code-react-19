@@ -6,7 +6,7 @@ import {
 import { IconSun, IconMoonStars } from "@tabler/icons-react";
 
 function ThemeToggleButton() {
-    const { colorScheme, setColorScheme } = useMantineColorScheme();
+    const { setColorScheme } = useMantineColorScheme();
     const computedColorScheme = useComputedColorScheme("light", {
         getInitialValueInEffect: true,
     });
@@ -32,7 +32,10 @@ function ThemeToggleButton() {
                 />
             }
             checked={computedColorScheme === "dark"}
-            onChange={(event) => toggleColorScheme()}
+            onChange={(event) => {
+                console.log(event);
+                toggleColorScheme();
+            }}
         />
     );
 }
