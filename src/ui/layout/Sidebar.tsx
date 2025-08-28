@@ -12,7 +12,7 @@ import { LinksGroup } from "./NavbarLinksGroup/NavbarLinksGroup";
 import { UserButton } from "./UserButton/UserButton";
 
 import classes from "./sidebar.module.css";
-import { Logo } from "../../ui/Logo";
+import { Logo } from "../Logo";
 
 const mockdata = [
     { label: "Dashboard", icon: IconGauge },

@@ -11,9 +11,19 @@ import { NavLinkItem } from "./type";
 
 export const NAV_LINKS: NavLinkItem[] = [
     {
-        label: "Dashboard",
+        label: "Нүүр",
         icon: IconGauge,
         path: "/dashboard",
+    },
+    {
+        label: "Хэрэглэгч",
+        icon: IconGauge,
+        path: "/users",
+    },
+    {
+        label: "Бүтээгдэхүүн",
+        icon: IconGauge,
+        path: "/products",
     },
     {
         label: "Market news",

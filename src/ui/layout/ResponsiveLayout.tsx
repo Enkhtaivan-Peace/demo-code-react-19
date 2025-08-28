@@ -1,7 +1,7 @@
 import { AppShell, Burger, Group, ScrollArea, Code, Box } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { Sidebar } from "./Sidebar";
-import { Logo } from "../../ui/Logo";
+import { Logo } from "../Logo";
 import Routers from "../../Routers";
 import { Menu } from "./menu/Menu";
 

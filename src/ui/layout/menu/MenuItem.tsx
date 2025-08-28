@@ -4,13 +4,15 @@ import { IconChevronRight } from "@tabler/icons-react";
 
 import classes from "./MenuItem.module.css"; // CSS module
 import { NavLinkItem } from "./type";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 interface MenuItemProps {
     item: NavLinkItem;
 }
 
 export function MenuItem({ item }: MenuItemProps) {
+    const location = useLocation();
+    const isActive = item.path === location.pathname;
     const hasLinks = item.links && item.links.length > 0;
     const [opened, setOpened] = useState(item.initiallyOpened || false);
 
@@ -45,14 +47,18 @@ export function MenuItem({ item }: MenuItemProps) {
             {item.path ? (
                 <Link
                     to={item.path}
-                    className={`${classes.control} decoration-none`}
+                    className={`${classes.control} ${
+                        isActive ? classes.active : ""
+                    } decoration-none`}
                 >
                     {buttonContent}
                 </Link>
             ) : (
                 <UnstyledButton
                     onClick={handleToggle}
-                    className={classes.control}
+                    className={`${classes.control} ${
+                        isActive ? classes.active : ""
+                    }`}
                 >
                     {buttonContent}
                 </UnstyledButton>
