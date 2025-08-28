@@ -6,8 +6,15 @@ export const productApi = createApi({
     baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:3000/api" }),
     tagTypes: ["Product"],
     endpoints: (builder) => ({
-        getProducts: builder.query<Product[], void>({
-            query: () => "/products",
+        getProducts: builder.query<
+            { data: Product[]; total: number; totalPages: number },
+            any
+        >({
+            query: (params) => ({
+                url: "/products",
+                method: "GET",
+                params,
+            }),
             providesTags: ["Product"],
         }),
         getProductById: builder.query<Product, number>({

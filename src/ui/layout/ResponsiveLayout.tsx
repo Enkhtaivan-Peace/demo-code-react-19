@@ -1,9 +1,9 @@
-import { AppShell, Burger, Group, ScrollArea, Code, Box } from "@mantine/core";
+import { AppShell, Burger, Group, ScrollArea, Code, Flex } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Sidebar } from "./Sidebar";
 import { Logo } from "../Logo";
 import Routers from "../../Routers";
 import { Menu } from "./menu/Menu";
+import ThemeToggleButton from "../ThemeToggleButton";
 
 export function ResponsiveLayout() {
     const [opened, { toggle }] = useDisclosure();
@@ -28,16 +28,18 @@ export function ResponsiveLayout() {
                             hiddenFrom="sm"
                             size="sm"
                         />
-                        <Logo style={{ width: 100 }} />
+                        <Flex align="center" gap={10}>
+                            <Logo style={{ width: 100 }} />
+                            <Code fw={700}>v3.1.2</Code>
+                        </Flex>
                     </Group>
-                    <Code fw={700}>v3.1.2</Code>
+                    <ThemeToggleButton />
                 </Group>
             </AppShell.Header>
 
             {/* Sidebar */}
             <AppShell.Navbar p="md">
                 <ScrollArea>
-                    {/* <Sidebar /> */}
                     <Menu />
                 </ScrollArea>
             </AppShell.Navbar>
