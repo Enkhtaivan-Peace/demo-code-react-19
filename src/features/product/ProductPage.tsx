@@ -1,13 +1,9 @@
 import React, { useState } from "react";
-import {
-    useGetProductsQuery,
-    useCreateProductMutation,
-    useDeleteProductMutation,
-} from "./product.api";
+import { useGetProductsQuery } from "./product.api";
 import ProductCreateForm from "./form/ProductCreateForm";
 import ProductTable from "./table/ProductTable";
 import { Filters } from "./table/Filter";
-import { SortControls } from "./table/SortControls";
+import { SortControls, SortControlsProps } from "./table/SortControls";
 import { Divider, Flex, Pagination } from "@mantine/core";
 
 export default function ProductPage() {
@@ -19,7 +15,7 @@ export default function ProductPage() {
         maxPrice: undefined,
         currency: "",
     });
-    const [sort, setSort] = useState({
+    const [sort, setSort] = useState<SortControlsProps["sort"]>({
         field: "price",
         order: "DESC",
     });
@@ -40,8 +36,12 @@ export default function ProductPage() {
             <ProductCreateForm />
             <Divider my={20} />
             <Flex justify="space-around" align="flex-end">
-                <Filters filters={filters} onChange={setFilters} />
-                <SortControls sort={sort} onChange={setSort} />
+                <Filters
+                    filters={filters}
+                    onChangeFilter={setFilters}
+                    onChangeSort={setSort}
+                    sort={sort}
+                />
             </Flex>
             <Divider my={20} />
             <ProductTable data={data?.data ?? []} />

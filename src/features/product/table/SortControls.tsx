@@ -1,5 +1,5 @@
-import { Select, Group } from "@mantine/core";
-interface SortControlsProps {
+import { Select, Group, Flex } from "@mantine/core";
+export interface SortControlsProps {
     sort: {
         field: string;
         order: "ASC" | "DESC";
@@ -19,7 +19,7 @@ const sortOrders = [
 ];
 export function SortControls({ sort, onChange }: SortControlsProps) {
     return (
-        <Group p="sm">
+        <Flex justify="center" align="center" gap="md">
             <Select
                 label="Sort by"
                 data={sortFields}
@@ -37,6 +37,6 @@ export function SortControls({ sort, onChange }: SortControlsProps) {
                     onChange({ ...sort, order: value as "ASC" | "DESC" })
                 }
             />
-        </Group>
+        </Flex>
     );
 }
