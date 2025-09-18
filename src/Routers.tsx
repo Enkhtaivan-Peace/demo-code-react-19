@@ -1,22 +1,26 @@
-import React from "react";
-import { Routes, Route, Link } from "react-router-dom";
-import Home from "@/features/home/HomePage";
-import About from "@/features/about/AboutPage";
-import Dashboard from "@/features/dashboard/DashboardPage";
-import NotfoundPage from "@/features/notFound/NotfoundPage";
-import UserPage from "./features/user/UserPage";
-import ProductPage from "./features/product/ProductPage";
+import React, { Suspense, lazy } from "react";
+import { Routes, Route } from "react-router-dom";
+
+// Lazy imports
+const Home = lazy(() => import("@/features/home/HomePage"));
+const About = lazy(() => import("@/features/about/AboutPage"));
+const Dashboard = lazy(() => import("@/features/dashboard/DashboardPage"));
+const NotfoundPage = lazy(() => import("@/features/notFound/NotfoundPage"));
+const UserPage = lazy(() => import("@/features/user/UserPage"));
+const ProductPage = lazy(() => import("@/features/product/ProductPage"));
 
 function Routers() {
     return (
-        <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="users" element={<UserPage />} />
-            <Route path="products" element={<ProductPage />} />
-            <Route path="about" element={<About />} />
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="*" element={<NotfoundPage />} />
-        </Routes>
+        <Suspense fallback={<div>Loading...</div>}>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="users" element={<UserPage />} />
+                <Route path="products" element={<ProductPage />} />
+                <Route path="about" element={<About />} />
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="*" element={<NotfoundPage />} />
+            </Routes>
+        </Suspense>
     );
 }
 
