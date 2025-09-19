@@ -30,7 +30,7 @@ export const NAV_LINKS: NavLinkItem[] = [
         icon: IconNotes,
         initiallyOpened: true,
         links: [
-            { label: "Overview", path: "/" },
+            { label: "Overview", path: "/overview" },
             { label: "Forecasts", path: "/forecast" },
             { label: "Outlook", path: "/outlook" },
             { label: "Real time", path: "/realtime" },

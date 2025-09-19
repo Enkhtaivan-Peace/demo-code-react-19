@@ -8,6 +8,7 @@ const Dashboard = lazy(() => import("@/features/dashboard/DashboardPage"));
 const NotfoundPage = lazy(() => import("@/features/notFound/NotfoundPage"));
 const UserPage = lazy(() => import("@/features/user/UserPage"));
 const ProductPage = lazy(() => import("@/features/product/ProductPage"));
+const OverviewPage = lazy(() => import("@/features/overview/OverviewPage"));
 
 function Routers() {
     return (
@@ -18,6 +19,7 @@ function Routers() {
                 <Route path="products" element={<ProductPage />} />
                 <Route path="about" element={<About />} />
                 <Route path="dashboard" element={<Dashboard />} />
+                <Route path="overview" element={<OverviewPage />} />
                 <Route path="*" element={<NotfoundPage />} />
             </Routes>
         </Suspense>

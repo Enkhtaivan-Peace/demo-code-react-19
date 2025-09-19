@@ -7,7 +7,7 @@ import {
     IconNotes,
     IconPresentationAnalytics,
 } from "@tabler/icons-react";
-import { Code, Group, ScrollArea, AppShell } from "@mantine/core";
+import { Code, Group, ScrollArea } from "@mantine/core";
 import { LinksGroup } from "./NavbarLinksGroup/NavbarLinksGroup";
 import { UserButton } from "./UserButton/UserButton";
 
@@ -21,7 +21,7 @@ const mockdata = [
         icon: IconNotes,
         initiallyOpened: true,
         links: [
-            { label: "Overview", link: "/" },
+            { label: "Overview", link: "/overview" },
             { label: "Forecasts", link: "/" },
             { label: "Outlook", link: "/" },
             { label: "Real time", link: "/" },
