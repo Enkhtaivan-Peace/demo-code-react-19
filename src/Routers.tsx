@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
+import NotificationPage from "./features/notifications/NotificationPage";
 
 // Lazy imports
 const Home = lazy(() => import("@/features/home/HomePage"));
@@ -16,6 +17,7 @@ function Routers() {
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="users" element={<UserPage />} />
+                <Route path="notifications" element={<NotificationPage />} />
                 <Route path="products" element={<ProductPage />} />
                 <Route path="about" element={<About />} />
                 <Route path="dashboard" element={<Dashboard />} />

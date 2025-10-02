@@ -46,9 +46,9 @@ export const NAV_LINKS: NavLinkItem[] = [
         ],
     },
     {
-        label: "Analytics",
+        label: "Notifications",
         icon: IconPresentationAnalytics,
-        path: "/analytics",
+        path: "/notifications",
     },
     {
         label: "Contracts",

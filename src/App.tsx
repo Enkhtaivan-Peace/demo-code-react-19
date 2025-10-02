@@ -5,14 +5,17 @@ import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
 import AppContent from "./AppContent";
+import GeneralProvider from "./common/GeneralProvider";
 
 export default function App() {
     return (
         <Provider store={store}>
             <MantineProvider theme={theme}>
-                <BrowserRouter>
-                    <AppContent />
-                </BrowserRouter>
+                <GeneralProvider>
+                    <BrowserRouter>
+                        <AppContent />
+                    </BrowserRouter>
+                </GeneralProvider>
             </MantineProvider>
         </Provider>
     );

@@ -24,10 +24,10 @@ function UserPage() {
                 Add User
             </button>
             <ul>
-                {users?.map((u) => (
+                {users?.data?.map((u) => (
                     <li key={u.id}>
                         {u.username} ({u.fullName}){" "}
-                        <button onClick={() => deleteUser(u.id)}>Delete</button>
+                        {/* <button onClick={() => deleteUser(u.id)}>Delete</button> */}
                     </li>
                 ))}
             </ul>

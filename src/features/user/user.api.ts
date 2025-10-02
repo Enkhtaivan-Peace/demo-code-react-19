@@ -1,12 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { User } from "./user.types";
+import { PaginatedResponse } from "@/common/common.types";
 
 export const userApi = createApi({
     reducerPath: "userApi",
-    baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:3000" }),
+    baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_BACKEND_URL }),
     tagTypes: ["User"],
     endpoints: (builder) => ({
-        getUsers: builder.query<User[], void>({
+        getUsers: builder.query<PaginatedResponse<User>, void>({
             query: () => "/users",
             providesTags: ["User"],
         }),
