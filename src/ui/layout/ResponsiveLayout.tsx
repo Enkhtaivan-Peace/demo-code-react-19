@@ -1,8 +1,9 @@
 import { AppShell, ScrollArea } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import Routers from "../../Routers";
 import { Menu } from "./menu/Menu";
 import Header from "./header/Header";
+import { Outlet } from "react-router-dom";
+import Routers from "@/Routers";
 
 export function ResponsiveLayout() {
     const [opened, { toggle }] = useDisclosure();
@@ -31,7 +32,7 @@ export function ResponsiveLayout() {
 
             {/* Main content */}
             <AppShell.Main>
-                <Routers />
+                <Outlet />
             </AppShell.Main>
         </AppShell>
     );

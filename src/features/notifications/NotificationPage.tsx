@@ -14,6 +14,8 @@ import {
 import { TNotification } from "./notification.types";
 import { useEffect, useState } from "react";
 import { socket } from "@/common/socket/socket";
+import { useGeneral } from "@/common/GeneralProvider";
+import ProtectedRoute from "../auth/ProtectedRoute";
 
 function NotificationPage() {
     const [page, setPage] = useState(1);
@@ -37,36 +39,13 @@ function NotificationPage() {
     const [createNotification] = useCreateNotificationMutation();
     const [deleteNotification] = useDeleteNotificationMutation();
 
-    const [notifications, setNotifications] = useState<TNotification[]>([]);
     const [newTitle, setNewTitle] = useState("");
     const [newDescription, setNewDescription] = useState("");
+    const { notifications, setNotifications } = useGeneral();
 
     useEffect(() => {
         if (data?.data) setNotifications(data.data);
     }, [data]);
-
-    // // Socket-оор real-time sync
-    useEffect(() => {
-        socket.on("notification:new", (payload) => {
-            setNotifications((prev) => [payload.data, ...prev]);
-        });
-
-        socket.on("notification:updated", (payload) => {
-            setNotifications((prev) =>
-                prev.map((n) => (n.id === payload.data.id ? payload.data : n))
-            );
-        });
-
-        socket.on("notification:deleted", ({ id }) => {
-            setNotifications((prev) => prev.filter((n) => n.id !== id));
-        });
-
-        return () => {
-            socket.off("notification:new");
-            socket.off("notification:updated");
-            socket.off("notification:deleted");
-        };
-    }, []);
 
     if (isLoading) return <p>Loading...</p>;
 
@@ -94,6 +73,7 @@ function NotificationPage() {
             <Table.Td>{element.ownerId}</Table.Td>
             <Table.Td>{element.boards?.map((b) => b.name)}</Table.Td>
             <Table.Td>{element.description}</Table.Td>
+            <Table.Td>{element.createdAt}</Table.Td>
         </Table.Tr>
     ));
 
@@ -134,6 +114,7 @@ function NotificationPage() {
                         <Table.Th>Owner</Table.Th>
                         <Table.Th>Boards</Table.Th>
                         <Table.Th>Description</Table.Th>
+                        <Table.Th>CreatedAt</Table.Th>
                     </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>{rows}</Table.Tbody>

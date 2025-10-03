@@ -3,8 +3,8 @@ export type TNotification = {
     name: string;
     description?: string | null;
     ownerId: number;
-    createdAt: Date;
-    updatedAt: Date;
+    createdAt: string;
+    updatedAt: string;
     boards?: BoardType[];
     members?: OrganizationMemberType[];
 };
